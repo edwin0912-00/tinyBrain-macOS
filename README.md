@@ -29,3 +29,7 @@ Swift reported 303 core tests and 245 app tests, with 17 skipped and no failures
 swift build
 swift test
 ```
+
+## Authorship and rights
+
+Original project code by [Edwin Novak](https://github.com/edwin0912-00). Publication grants no additional license to reuse, modify or redistribute this work. Existing licenses, contributor rights and third-party notices remain in effect. See the [component record](COMPONENTS.md) for the Cotabby-derived AGPL-3.0 code and MIT contributions.
