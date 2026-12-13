@@ -1,0 +1,9 @@
+.build/
+.build-test/
+.cache/
+.clang-cache/
+dist/
+*.log
+.DS_Store
+.omx/state/
+loop-delivery/loop-workspace/state.json
