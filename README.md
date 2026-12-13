@@ -14,7 +14,7 @@ You remember the project name, but you’ve forgotten the delivery date. In tiny
 >
 > **00:17 · Speaker 1** &nbsp; Friday. I’ll send the build before lunch.
 
-[Watch the dictation and meeting demo](https://github.com/edwin0912-00/tinyVoice-macOS/blob/main/demo/story.mp4) · [Run the cross-app test](https://github.com/edwin0912-00/tinyVoice-macOS/blob/main/docs/Measurements.md#check-the-meeting-handoff)
+[View the sample meeting transcript](https://github.com/edwin0912-00/tinyVoice-macOS/blob/main/demo/meeting.png) · [Run the cross-app test](https://github.com/edwin0912-00/tinyVoice-macOS/blob/main/docs/Measurements.md#check-the-meeting-handoff)
 
 The example uses a synthetic call. [TinyVoiceBridge](Sources/TinyBrainCore/TinyVoiceBridge.swift) reads the files that tinyVoice already saves on your Mac. It prefers the current tinyVoice directory and supports the older layout. Synchronization imports dictations, meeting transcripts and glossary entries. The importer skips partial turns, prefers edited text and keeps speaker labels and timestamps. You can also import Markdown notes from a folder, including notes from an Obsidian vault.
 
