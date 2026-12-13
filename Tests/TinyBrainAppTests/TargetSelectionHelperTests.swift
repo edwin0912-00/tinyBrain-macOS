@@ -447,10 +447,8 @@ final class TargetSelectionHelperTests: XCTestCase {
 
         let snapshot = TargetSnapshot(app: app, window: window, element: element, content: content)
 
-        // Set up test clipboard
+        // Observe writes without reading or replacing the user’s clipboard.
         let pasteboard = NSPasteboard.general
-        pasteboard.clearContents()
-        pasteboard.setString("Preserved Clipboard Data", forType: .string)
         let initialChangeCount = pasteboard.changeCount
 
         // Execute plan
@@ -473,7 +471,6 @@ final class TargetSelectionHelperTests: XCTestCase {
 
         // Verify clipboard change count is completely untouched
         XCTAssertEqual(pasteboard.changeCount, initialChangeCount)
-        XCTAssertEqual(pasteboard.string(forType: .string), "Preserved Clipboard Data")
     }
 
     // MARK: - 7. Fn Gesture & Conflict Guard

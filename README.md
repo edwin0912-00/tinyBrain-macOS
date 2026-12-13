@@ -50,6 +50,8 @@ The [current feature list](Sources/TinyBrain/FeatureCatalogView.swift) marks bot
 
 The macOS app includes the search library, completion controls, a command palette and a menu bar panel. The screenshot above is from the earlier menu layout with sample data. The signed bundle script requires a local Apple Development identity.
 
+On 13 December 2026, `swift test` discovered 305 core and 245 app tests. A repeat run with `swift test --skip-build` passed 533 and skipped 17. The first run failed the [trickling-response deadline test](Tests/TinyBrainCoreTests/LocalModelCoordinatorTests.swift) once. The result is timing-sensitive.
+
 The [completion tests](Tests/TinyBrainCoreTests/CompletionBlocksTests.swift) cover cursor overlap, spelling and partial words. Isolated tests do not establish desktop permissions.
 
 ## Source and licenses
