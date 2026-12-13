@@ -3,6 +3,34 @@ import XCTest
 @testable import TinyBrainCore
 
 final class ImportTests: XCTestCase {
+    func testVoiceStorageDiscovery() throws {
+        let support = try temporaryDirectory()
+        let current = support.appendingPathComponent("tinyVoice", isDirectory: true)
+        let legacy = support.appendingPathComponent("AED Whisper", isDirectory: true)
+        let oldGlossary = support.appendingPathComponent("WhisperType/glossary.json")
+        let newGlossary = current.appendingPathComponent("Glossary/glossary.json")
+        func make(_ dir: URL) throws {
+            try FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)
+        }
+        try make(legacy)
+        try make(oldGlossary.deletingLastPathComponent())
+        try Data("{}".utf8).write(to: oldGlossary)
+        XCTAssertEqual(TinyVoiceBridge.locations(in: support).root, legacy)
+        XCTAssertEqual(TinyVoiceBridge.locations(in: support).glossary, oldGlossary)
+        try make(current)
+        XCTAssertEqual(TinyVoiceBridge.locations(in: support).root, current)
+        XCTAssertEqual(TinyVoiceBridge.locations(in: support).glossary, oldGlossary)
+        try make(newGlossary.deletingLastPathComponent())
+        try Data("{}".utf8).write(to: newGlossary)
+        XCTAssertEqual(TinyVoiceBridge.locations(in: support).glossary, newGlossary)
+        let fresh = try temporaryDirectory()
+        try make(fresh.appendingPathComponent("tinyVoice"))
+        let paths = TinyVoiceBridge.locations(in: fresh)
+        XCTAssertEqual(paths.root.lastPathComponent, "tinyVoice")
+        XCTAssertEqual(paths.glossary.path, fresh.appendingPathComponent("tinyVoice/Glossary/glossary.json").path)
+        XCTAssertFalse(FileManager.default.fileExists(atPath: paths.glossary.path))
+    }
+
     func testDictationUsesReferenceDateAndStablePruningIdentity() throws {
         let root = try temporaryDirectory()
         let history = root.appendingPathComponent("transcripts.jsonl")

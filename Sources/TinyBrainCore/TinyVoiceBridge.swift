@@ -2,15 +2,26 @@ import AppKit
 import Foundation
 
 public enum TinyVoiceBridge {
-    public static var defaultRoot: URL {
+    private static var support: URL {
         FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask)[0]
-            .appendingPathComponent("AED Whisper", isDirectory: true)
     }
 
-    public static var defaultGlossary: URL {
-        FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask)[0]
-            .appendingPathComponent("WhisperType/glossary.json")
+    // Fresh installations have no legacy symlinks. Discover files without migrating them.
+    static func locations(in support: URL) -> (root: URL, glossary: URL) {
+        let current = support.appendingPathComponent("tinyVoice", isDirectory: true)
+        let legacy = support.appendingPathComponent("AED Whisper", isDirectory: true)
+        let glossary = current.appendingPathComponent("Glossary/glossary.json")
+        let oldGlossary = support.appendingPathComponent("WhisperType/glossary.json")
+        let manager = FileManager.default
+        var directory: ObjCBool = false
+        let modern = manager.fileExists(atPath: current.path, isDirectory: &directory) && directory.boolValue
+        let useCurrent = modern && (manager.fileExists(atPath: glossary.path)
+            || !manager.fileExists(atPath: oldGlossary.path))
+        return (modern ? current : legacy, useCurrent ? glossary : oldGlossary)
     }
+
+    public static var defaultRoot: URL { locations(in: support).root }
+    public static var defaultGlossary: URL { locations(in: support).glossary }
 
     public static func load(
         root: URL = defaultRoot,
