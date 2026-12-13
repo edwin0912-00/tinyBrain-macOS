@@ -1,10 +1,22 @@
 # tinyBrain
 
-Find a phrase from a meeting, turn it into a note and preview a reply before inserting it. The library indexes its records locally with SQLite FTS5.
+On macOS, find a phrase from a meeting, turn it into a note and preview a reply before inserting it. The library indexes its records locally with SQLite FTS5.
 
 <p align="center"><img src="demo/native-panel.png" width="390" alt="The native tinyBrain menu with note search, shortcuts and recent entries"></p>
 
 The SwiftUI menu was rendered with sample records and background services disabled. [View the empty library](demo/menubar-panel.png).
+
+## Build and test locally
+
+Use macOS 14 or later and Swift 5.9 or later.
+
+```sh
+swift build
+swift test
+swift run tinyBrain
+```
+
+For a signed local bundle, set `TINYBRAIN_TEAM_ID` to your ten-character signing team ID before running `./build.sh`. Use `TINYBRAIN_SIGN_IDENTITY` to select a specific certificate.
 
 ## Find a promise from a call
 
@@ -16,7 +28,7 @@ You remember the project name, but you’ve forgotten the delivery date. In tiny
 
 [View the sample meeting transcript](https://github.com/edwin0912-00/tinyVoice-macOS/blob/main/demo/meeting.png) · [Run the cross-app test](https://github.com/edwin0912-00/tinyVoice-macOS/blob/main/docs/Measurements.md#check-the-meeting-handoff)
 
-The example uses a synthetic call. [TinyVoiceBridge](Sources/TinyBrainCore/TinyVoiceBridge.swift) reads the files that tinyVoice already saves on your Mac. It prefers the current tinyVoice directory and supports the older layout. Synchronization imports dictations, meeting transcripts and glossary entries. The importer skips partial turns, prefers edited text and keeps speaker labels and timestamps. You can also import Markdown notes from a folder, including notes from an Obsidian vault.
+The synthetic call fixture lives in the tinyVoice repository. [TinyVoiceBridge](Sources/TinyBrainCore/TinyVoiceBridge.swift) reads the files that tinyVoice already saves on your Mac. It prefers the current tinyVoice directory and supports the older layout. Synchronization imports dictations, meeting transcripts and glossary entries. The importer skips partial turns, prefers edited text and keeps speaker labels and timestamps. You can also import Markdown notes from a folder, including notes from an Obsidian vault.
 
 [BrainStore](Sources/TinyBrainCore/BrainStore.swift) indexes the text with SQLite FTS5, expands dictionary aliases and ranks matches with BM25. Searching for `Friday` finds the same meeting. Searching for `Monday` returns no match in the fixture.
 
@@ -38,20 +50,13 @@ The [current feature list](Sources/TinyBrain/FeatureCatalogView.swift) marks bot
 
 The macOS app includes the search library, completion controls, a command palette and a menu bar panel. The screenshot above is from the earlier menu layout with sample data. The signed bundle script requires a local Apple Development identity.
 
-Swift reported 303 core tests and 245 app tests, with 17 skipped and no failures. The tests use isolated fixtures. They do not prove that macOS has granted access to a particular desktop.
+The [completion tests](Tests/TinyBrainCoreTests/CompletionBlocksTests.swift) cover cursor overlap, spelling and partial words. Isolated tests do not establish desktop permissions.
 
 ## Source and licenses
 
 - Included: `Package.swift`, `Sources/TinyBrainCore/`, `Sources/TinyBrain/`, `Tests/`, `Resources/`, [`COMPONENTS.md`](COMPONENTS.md), and donor notices in [`Licenses/`](Licenses/).
-- License note: includes an AGPL-3.0 component derived from Cotabby (`CompletionBlocks.duplicatesTrailingText`) alongside MIT donor components; see [`COMPONENTS.md`](COMPONENTS.md) and the [upstream notices](Licenses).
-
-## Build and test locally
-
-```sh
-swift build
-swift test
-```
+- Earlier snapshots through [8d45edb](https://github.com/edwin0912-00/tinyBrain-macOS/tree/8d45edb) used a Cotabby filter. Its AGPL-3.0 notice remains in the archive. The current filter uses Foundation’s prefix comparison.
 
 ## Authorship and rights
 
-Original project code by [Edwin Novak](https://github.com/edwin0912-00). Publication grants no additional license to reuse, modify or redistribute this work. Existing licenses, contributor rights and third-party notices remain in effect. See the [component record](COMPONENTS.md) for the Cotabby-derived AGPL-3.0 code and MIT contributions.
+Original project code by [Edwin Novak](https://github.com/edwin0912-00). Publication grants no additional license to reuse, modify or redistribute this work. Existing licenses, contributor rights and third-party notices remain in effect. See the [component record](COMPONENTS.md) for the history of the filter and the MIT contributions.

@@ -13,5 +13,5 @@
 <key>NSHighResolutionCapable</key><true/>
 <key>NSScreenCaptureUsageDescription</key><string>tinyBrain reads the active window for requested replies or optional screen memory, and can save a local PNG only after a screenshot button or an enabled MacBook chassis tap.</string>
 <key>NSAppleEventsUsageDescription</key><string>tinyBrain checks the active browser window and URL locally to exclude private tabs from requested replies and optional screen memory.</string>
-<key>NSHumanReadableCopyright</key><string>tinyBrain prototype. Contains attributed MIT components and the marked AGPL-3.0 Cotabby filter. See bundled licenses and source.</string>
+<key>NSHumanReadableCopyright</key><string>tinyBrain prototype. Contains attributed MIT components. See bundled licenses and source.</string>
 </dict></plist>

@@ -3,6 +3,17 @@ import XCTest
 
 @MainActor
 final class CompletionBlocksTests: XCTestCase {
+    func testCursorOverlapIgnoresCaseAndRejectsShortCoincidences() {
+        for (candidate, suffix, expected) in [
+            ("Hello", " HELLO!", true), ("Hello world", "Hello", true),
+            ("test", "testing", true), ("Привіт", "привіт", true),
+            ("abc", "abc", true), ("ab", "ab", false),
+            ("hello world", "world later", false), ("", "", false)
+        ] {
+            XCTAssertEqual(CompletionBlocks.duplicatesTrailingText(candidate, trailingText: suffix), expected)
+        }
+    }
+
     func testDictionaryCanonicalPrefixAndExactAliasWin() {
         let blocks = CompletionBlocks()
         let entries = [DictionaryEntry(term: "tinyVoice", aliases: ["tv", "tiny voice"])]

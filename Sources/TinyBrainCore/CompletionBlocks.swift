@@ -2,12 +2,7 @@ import AppKit
 import Foundation
 import NaturalLanguage
 
-/// Small, local completion blocks adapted from the pinned donors documented in
-/// COMPONENTS-AUTOCOMPLETE.md.
-///
-/// AGPL-3.0 notice: `duplicatesTrailingText` is adapted from Cotabby's
-/// `TrailingDuplicationFilter.swift`. Distribution of this file must satisfy
-/// the AGPL-3.0 terms bundled by the application.
+/// Local completion helpers. See COMPONENTS.md for upstream contributions.
 @MainActor
 public final class CompletionBlocks {
     private enum DictionaryResult {
@@ -408,18 +403,13 @@ public final class CompletionBlocks {
         return !preceding.isLetter && !preceding.isNumber
     }
 
-    // Adapted from Cotabby's AGPL-3.0-only TrailingDuplicationFilter.swift.
+    /// Avoid inserting a prefix already visible at the cursor. One or two
+    /// shared characters are too common to count as a duplicate.
     nonisolated public static func duplicatesTrailingText(_ completion: String, trailingText: String) -> Bool {
-        let foldedCompletion = foldForDuplication(completion)
-        let foldedTrailing = foldForDuplication(trailingText)
-        guard foldedCompletion.count >= 3, !foldedTrailing.isEmpty else { return false }
-        if foldedTrailing.hasPrefix(foldedCompletion) { return true }
-        if foldedCompletion.hasPrefix(foldedTrailing), foldedTrailing.count >= 3 { return true }
-        let overlap = zip(foldedCompletion, foldedTrailing).prefix(while: ==).count
-        return overlap >= max(3, foldedCompletion.count / 2)
-    }
-
-    nonisolated public static func foldForDuplication(_ text: String) -> String {
-        String(text.lowercased().unicodeScalars.filter(CharacterSet.alphanumerics.contains))
+        let insertion = completion.trimmingCharacters(in: .whitespacesAndNewlines)
+        let existing = trailingText.trimmingCharacters(in: .whitespacesAndNewlines)
+        let shorter = min(insertion.count, existing.count)
+        guard shorter >= 3 else { return false }
+        return insertion.commonPrefix(with: existing, options: .caseInsensitive).count == shorter
     }
 }

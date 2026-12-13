@@ -25,6 +25,7 @@ fi
 
 codesign --verify --deep --strict "$bundle" >/dev/null 2>&1 || fail "invalid signature"
 team="$(codesign -d --verbose=4 "$bundle" 2>&1 | sed -n 's/^TeamIdentifier=//p')"
-[ "$team" = "4NA63HDDT8" ] || fail "wrong signing team or ad-hoc signature"
+[[ "${TINYBRAIN_TEAM_ID:-}" =~ ^[A-Z0-9]{10}$ ]] || fail "set TINYBRAIN_TEAM_ID to the expected signing team"
+[ "$team" = "$TINYBRAIN_TEAM_ID" ] || fail "wrong signing team or ad-hoc signature"
 printf 'canonical identity: tinyBrain %s (%s), team %s, source %s\n' \
     "$source_version" "$build_number" "$team" "$(read_plist TinyBrainSourceCommit)"
