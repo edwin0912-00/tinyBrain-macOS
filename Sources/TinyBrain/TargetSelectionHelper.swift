@@ -61,7 +61,7 @@ enum TerminalWindowSafety {
         var current=field
         var acceptedMissingDescription = false
         var withinWebContent = false
-        // ponytail: bounded 64-ancestor RPC walk; batch metadata queries if IPC latency dominates.
+        // Bounded 64-ancestor RPC walk; batch metadata queries if IPC latency dominates.
         let deadline=ProcessInfo.processInfo.systemUptime+0.8
         for _ in 0..<64 {
             guard ProcessInfo.processInfo.systemUptime < deadline else { return false }

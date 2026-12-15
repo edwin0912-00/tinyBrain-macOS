@@ -37,7 +37,7 @@ public enum ScreenObservationPromoter {
               !appName.isEmpty, !windowTitle.isEmpty, observation.windowID > 0,
               observation.generation > 0, observation.observedAt.timeIntervalSince1970.isFinite,
               observation.observedAt <= now, !text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty,
-              // ponytail: mirrors the controller's current cap; raise both limits together if needed.
+              // Mirrors the controller's current cap; raise both limits together if needed.
               text.count <= 12_000, observation.contentHash == ScreenObservation.hash(text),
               KnownSecretFilter.check(observation.id) == .allow,
               KnownSecretFilter.check(appName) == .allow,
@@ -73,7 +73,7 @@ public enum ScreenObservationPromoter {
             observation.contentHash
         ].joined(separator: "\n")
         let id = ScreenObservation.hash(sourcePath + "\n" + identity)
-        // ponytail: linear scan suits session-sized lists; index candidate IDs if volume grows.
+        // Linear scan suits session-sized lists; index candidate IDs if volume grows.
         guard !existingCandidates.contains(where: { $0.id == id }) else { return nil }
 
         var provenance = [

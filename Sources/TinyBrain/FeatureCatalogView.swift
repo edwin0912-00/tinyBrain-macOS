@@ -38,7 +38,7 @@ struct FeatureCatalogView: View {
                     detail:"Чернетки письма, помічника, обговорень та словника зберігаються атомарно (0o600) й переживають перезапуск.")
             feature("Локальний координатор моделей",donor:"LocalModelCoordinator",state:"Стан у Помічнику",active:true,
                     detail:"Встановлені Ollama-моделі з перевіркою локальних ваг і OLLAMA_NO_CLOUD=1. Стан і діагностика — в «Помічнику» → «Розширені налаштування».")
-            feature("Моделі Claude і Codex",donor:"Принцип виявлення Variator · власна інтеграція",state:"Стан у Помічнику",active:true,
+            feature("Моделі Claude і Codex",donor:"Власна інтеграція",state:"Стан у Помічнику",active:true,
                     detail:"У «Помічнику» є два маршрути: швидке письмо й розумний мозок. Увімкнений автоматичний preview починається локально; швидка онлайн-модель може його замінити в дозволеній програмі.")
             feature("Локальний міст tinyVoice",donor:"KnowledgeExchange & LiveSpeech",state:model.tinyVoiceExchangeEnabled ? "Увімкнено" : "Вимкнено",active:model.tinyVoiceExchangeEnabled,
                     detail:"Живий ASR-контекст і непрозорі підтверджені envelopes йдуть лише через локальний socket. Увімкніть міст тут і в tinyVoice → Meeting; жодна база іншого застосунку напряму не відкривається.")

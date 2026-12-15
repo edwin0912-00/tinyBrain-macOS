@@ -42,9 +42,9 @@ The [current feature list](Sources/TinyBrain/FeatureCatalogView.swift) marks bot
 
 ## When to use it
 
-- **Search local notes, meetings, and dictations**: index transcripts and plain-text notes in SQLite FTS5 (`BrainStore.swift`) and verify literal evidence quotes before displaying answers (`EvidenceQuotes.swift`).
-- **Inline writing preview before insertion**: preview a single word or phrase continuation under the cursor (`AutocompleteController.swift`, `CompletionBlocks.swift`) and filter duplicate trailing text before pasting.
-- **Explicit external-review gate**: require source selection and reject detected secret patterns before any payload can leave local storage (`MenuPanelTests.swift`, `PrivacyPolicy.swift`).
+- **Search local notes, meetings, and dictations**: index transcripts and plain-text notes in SQLite FTS5 ([`BrainStore.swift`](Sources/TinyBrainCore/BrainStore.swift)) and verify literal evidence quotes before displaying answers ([`EvidenceQuotes.swift`](Sources/TinyBrainCore/EvidenceQuotes.swift)).
+- **Inline writing preview before insertion**: preview a single word or phrase continuation under the cursor ([`AutocompleteController.swift`](Sources/TinyBrain/AutocompleteController.swift), [`CompletionBlocks.swift`](Sources/TinyBrainCore/CompletionBlocks.swift)) and filter duplicate trailing text before pasting.
+- **Explicit external-review gate**: require source selection and reject detected secret patterns before any payload can leave local storage ([`MenuPanelTests.swift`](Tests/TinyBrainAppTests/MenuPanelTests.swift), [`PrivacyPolicy.swift`](Sources/TinyBrainCore/PrivacyPolicy.swift)).
 
 ## What ships
 
